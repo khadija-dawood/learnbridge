@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LearnBridge – Grade 9 and 10 Maths and Computer</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --ink:#14213d; --muted:#55627d; --line:#d5dbe8;
+  --blue:#2457d6; --blue-ink:#ffffff; --hi:#ffe08a; --ok:#17794f; --okbg:#e3f5ec; --bad:#b3261e; --badbg:#fbe6e4;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0f1626; --card:#18223a; --ink:#e8edf8; --muted:#a3afc9; --line:#2d3a5a;
+  --blue:#7ea2ff; --blue-ink:#0f1626; --hi:#6b5a1c; --ok:#6fd9a5; --okbg:#143428; --bad:#ff9a92; --badbg:#3a1a1a;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:2rem} h2{font-size:1.45rem;margin-top:1.6em} h3{font-size:1.15rem}
+p{margin:.6em 0;max-width:68ch}
+.wrap{max-width:760px;margin:0 auto;padding:20px 18px 56px}
+header.top{border-bottom:1px solid var(--line);background:var(--card)}
+header.top .wrap{padding:14px 18px;display:flex;align-items:center;gap:10px}
+.logo{font-family:Georgia,serif;font-weight:700;font-size:1.3rem;color:var(--ink);background:none;border:0;padding:0;cursor:pointer}
+.logo span{color:var(--blue)}
+.tag{color:var(--muted);font-size:.9rem}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tab{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--blue);color:var(--blue-ink);border-color:var(--blue)}
+.chapter{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;cursor:pointer}
+.chapter small{display:block;color:var(--muted)}
+.chapter.soon{cursor:default;opacity:.7}
+.pill{font-size:.85rem;border-radius:999px;padding:3px 10px;background:var(--hi);color:var(--ink);white-space:nowrap}
+.soon .pill{background:var(--line);color:var(--muted)}
+.back{background:none;border:0;color:var(--blue);cursor:pointer;padding:6px 0;font-size:1rem}
+.key{background:var(--hi);color:var(--ink);padding:0 4px;border-radius:3px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+/* nested sets */
+.sets{margin:18px 0;font-size:.95rem}
+.sets div{border:2px solid var(--blue);border-radius:14px;padding:30px 12px 12px;position:relative;background:var(--card)}
+.sets div>b{position:absolute;top:6px;left:12px;font-size:.9rem}
+.sets .irr{margin-top:10px;border-style:dashed;padding-top:30px;background:var(--card)}
+.sets .nat{padding-top:34px}
+.sets .row{border:0;padding:0;background:none}
+.sets .row>div{margin-top:10px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+/* quiz */
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.fb{margin:12px 0;padding:12px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.btn{background:var(--blue);color:var(--blue-ink);border:0;border-radius:10px;padding:12px 20px;cursor:pointer;font-weight:600}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 16px}
+.meter i{display:block;height:100%;background:var(--blue);transition:width .25s}
+.hidden{display:none}
+@media (prefers-reduced-motion: reduce){.meter i{transition:none}}
+footer{color:var(--muted);font-size:.9rem;margin-top:40px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <button class="logo" id="logo" aria-label="Go to home">Learn<span>Bridge</span></button>
+  <span class="tag">Free lessons and practice for Grades 9 and 10</span>
+</div></header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <h1>Learn it. Practise it. Get instant feedback.</h1>
+  <p>Short lessons in plain language, followed by practice questions that explain every answer. Built for Grade 9 and 10 students in Pakistan, following the topics of the Punjab and Federal boards.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="chapters"></div>
+  <footer>LearnBridge is a work in progress. New chapters are added one at a time. Lessons and questions are written by Khadija Dawood, a teacher at Alif School, Mardan.</footer>
+</section>
+
+<!-- LESSON -->
+<section id="lesson" class="hidden">
+  <button class="back" data-go="home">Back to chapters</button>
+  <h1>Real numbers</h1>
+  <p class="tag">Grade 9 Mathematics, Chapter 1</p>
+
+  <h2>The number families</h2>
+  <p>Numbers come in families, and each family sits inside a bigger one. Find a number’s family and you know how it behaves.</p>
+  <div class="sets" role="img" aria-label="Natural numbers sit inside whole numbers, inside integers, inside rational numbers. Rational and irrational numbers together make the real numbers.">
+    <div><b>Real numbers (R)</b>
+      <div class="row">
+        <div><b>Rational numbers (Q)</b>
+          <div><b>Integers (Z): …, −2, −1, 0, 1, 2, …</b>
+            <div><b>Whole numbers (W): 0, 1, 2, …</b>
+              <div class="nat"><b>Natural numbers (N): 1, 2, 3, …</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="irr"><b>Irrational numbers: √2, √3, π, …</b></div>
+      </div>
+    </div>
+  </div>
+  <p>So every natural number is a whole number, every whole number is an integer, and every integer is a rational number. Rational and irrational numbers together make up the <span class="key">real numbers</span>.</p>
+
+  <h2>What “rational” means</h2>
+  <p>A number is <span class="key">rational</span> if you can write it as a fraction p/q, where p and q are integers and q is not zero.</p>
+  <div class="box">
+    <p><b>Examples</b></p>
+    <p>5 = 5/1 &nbsp; | &nbsp; −3 = −3/1 &nbsp; | &nbsp; 0.75 = 3/4 &nbsp; | &nbsp; 0.333… = 1/3 &nbsp; | &nbsp; √25 = 5 = 5/1</p>
+  </div>
+  <p>Careful with square roots. √25 and √16 are rational because they come out as whole numbers. √2 and √3 are irrational because no fraction equals them exactly.</p>
+
+  <h2>Decimals tell you the family</h2>
+  <p>Write the number as a decimal and look at what happens after the decimal point.</p>
+  <table>
+    <tr><th>The decimal</th><th>Example</th><th>Family</th></tr>
+    <tr><td>Ends (terminating)</td><td>0.5, 2.75, 0.125</td><td>Rational</td></tr>
+    <tr><td>Never ends, but a pattern repeats (recurring)</td><td>0.333…, 0.142857142857…</td><td>Rational</td></tr>
+    <tr><td>Never ends and never repeats</td><td>√2 = 1.41421356…, π = 3.14159265…</td><td>Irrational</td></tr>
+  </table>
+  <p>Remember: <span class="key">rational decimals end or repeat. Irrational decimals do neither.</span></p>
+  <div class="box">
+    <p><b>A common mistake</b></p>
+    <p>22/7 is often used for π, but 22/7 is only a close fraction. It is rational. π itself is irrational.</p>
+  </div>
+
+  <h2>The real number line</h2>
+  <p>Every real number matches exactly one point on the number line, and every point on the line is a real number. There are no gaps. Between any two real numbers, however close, there is always another one. In fact, there are infinitely many.</p>
+
+  <h2>Ready to test yourself?</h2>
+  <button class="btn" id="startQuiz">Start the quiz (8 questions)</button>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="hidden">
+  <button class="back" data-go="lesson">Back to the lesson</button>
+  <h1>Real numbers quiz</h1>
+  <p id="qcount" class="tag"></p>
+  <div class="meter"><i id="bar" style="width:0"></i></div>
+  <div id="qbox"></div>
+  <div id="result" class="hidden"></div>
+</section>
+
+</main>
+
+<script>
+var COURSES = [
+  {id:"m9", name:"Grade 9 Mathematics", chapters:[
+    {title:"Real numbers", note:"Lesson and 8-question quiz", ready:true},
+    {title:"More chapters", note:"Added one at a time", ready:false}]},
+  {id:"c9", name:"Grade 9 Computer", chapters:[{title:"Chapters coming soon", note:"", ready:false}]},
+  {id:"m10", name:"Grade 10 Mathematics", chapters:[{title:"Chapters coming soon", note:"", ready:false}]},
+  {id:"c10", name:"Grade 10 Computer", chapters:[{title:"Chapters coming soon", note:"", ready:false}]}
+];
+
+var QUESTIONS = [
+  {q:"Which of these numbers is irrational?", o:["√16","0.5","√3","3/4"], a:2,
+   e:"√16 = 4, and 0.5 and 3/4 are fractions. √3 = 1.7320508… never ends and never repeats, so it is irrational."},
+  {q:"Write 0.75 as a fraction p/q in simplest form.", o:["7/5","3/4","4/3","1/75"], a:1,
+   e:"0.75 = 75/100. Divide the top and bottom by 25 and you get 3/4."},
+  {q:"What is the smallest whole number?", o:["1","−1","0","There is no smallest one"], a:2,
+   e:"Whole numbers start at 0: 0, 1, 2, 3, … Natural numbers start at 1, but whole numbers include 0."},
+  {q:"What is true about the decimal form of an irrational number?", o:["It ends after some digits","It repeats a pattern forever","It neither ends nor repeats","It ends or repeats"], a:2,
+   e:"Irrational numbers have decimals that go on forever with no repeating pattern. Rational numbers are the ones that end or repeat."},
+  {q:"1/3 = 0.333… is which kind of number?", o:["Irrational","Rational, with a recurring decimal","An integer","A whole number"], a:1,
+   e:"1/3 is a fraction of two integers, so it is rational. The 3s repeat forever, which makes the decimal recurring."},
+  {q:"Which set contains −5?", o:["Natural numbers","Whole numbers","Integers","Irrational numbers"], a:2,
+   e:"Natural and whole numbers have no negatives. Integers include negatives, zero and positives."},
+  {q:"Which of these is rational?", o:["√5","π","√7","√25"], a:3,
+   e:"√25 = 5, which is 5/1, so it is rational. √5, √7 and π are all irrational."},
+  {q:"How many real numbers lie between 1 and 2?", o:["None","Exactly one","Exactly nine","Infinitely many"], a:3,
+   e:"Between any two real numbers there is always another one, for example 1.5, then 1.25, then 1.125, and so on without end."}
+];
+
+function $(id){return document.getElementById(id)}
+function show(id){["home","lesson","quiz"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)});window.scrollTo(0,0)}
+
+/* home */
+var current = "m9";
+function renderTabs(){
+  var t=$("tabs"); t.innerHTML="";
+  COURSES.forEach(function(c){
+    var b=document.createElement("button");
+    b.className="tab"; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", c.id===current);
+    b.textContent=c.name;
+    b.onclick=function(){current=c.id;renderTabs();renderChapters()};
+    t.appendChild(b);
+  });
+}
+function renderChapters(){
+  var box=$("chapters"); box.innerHTML="";
+  var course=COURSES.filter(function(c){return c.id===current})[0];
+  course.chapters.forEach(function(ch){
+    var b=document.createElement("button");
+    b.className="chapter"+(ch.ready?"":" soon");
+    var left=document.createElement("span");
+    var strong=document.createElement("strong"); strong.textContent=ch.title;
+    left.appendChild(strong);
+    if(ch.note){var s=document.createElement("small"); s.textContent=ch.note; left.appendChild(s)}
+    var pill=document.createElement("span"); pill.className="pill"; pill.textContent=ch.ready?"Open":"Coming soon";
+    b.appendChild(left); b.appendChild(pill);
+    if(ch.ready){b.onclick=function(){show("lesson")}} else {b.setAttribute("aria-disabled","true")}
+    box.appendChild(b);
+  });
+}
+
+/* quiz */
+var i=0, score=0, answered=false;
+function startQuiz(){i=0;score=0;$("result").classList.add("hidden");$("qbox").classList.remove("hidden");show("quiz");renderQ()}
+function renderQ(){
+  answered=false;
+  var q=QUESTIONS[i], box=$("qbox");
+  $("qcount").textContent="Question "+(i+1)+" of "+QUESTIONS.length;
+  $("bar").style.width=(i/QUESTIONS.length*100)+"%";
+  box.innerHTML="";
+  var h=document.createElement("h3"); h.textContent=q.q; box.appendChild(h);
+  q.o.forEach(function(text,idx){
+    var b=document.createElement("button"); b.className="opt"; b.textContent=text;
+    b.onclick=function(){choose(idx,box)}; box.appendChild(b);
+  });
+  var fb=document.createElement("div"); fb.className="fb hidden"; fb.id="fb"; fb.setAttribute("aria-live","polite"); box.appendChild(fb);
+  var nx=document.createElement("button"); nx.className="btn hidden"; nx.id="next";
+  nx.textContent=(i===QUESTIONS.length-1)?"See my score":"Next question";
+  nx.onclick=function(){ if(i===QUESTIONS.length-1){finish()}else{i++;renderQ()} };
+  box.appendChild(nx);
+}
+function choose(idx,box){
+  if(answered) return; answered=true;
+  var q=QUESTIONS[i], opts=box.querySelectorAll(".opt");
+  opts.forEach(function(o,k){o.disabled=true; if(k===q.a)o.classList.add("right"); if(k===idx&&idx!==q.a)o.classList.add("wrong")});
+  var ok=(idx===q.a); if(ok)score++;
+  var fb=$("fb"); fb.classList.remove("hidden");
+  fb.textContent=(ok?"Correct. ":"Not quite. ")+q.e;
+  $("next").classList.remove("hidden"); $("next").focus();
+}
+function finish(){
+  $("bar").style.width="100%";
+  $("qbox").classList.add("hidden");
+  var n=QUESTIONS.length, r=$("result"); r.classList.remove("hidden"); r.innerHTML="";
+  var h=document.createElement("h2"); h.textContent="You scored "+score+" out of "+n; r.appendChild(h);
+  var msg=score===n?"Perfect. You’ve got the real number families down.":
+          score>=6?"Strong work. Read the explanations for the ones you missed and try again.":
+          "Good start. Go back through the lesson, then try the quiz again.";
+  var p=document.createElement("p"); p.textContent=msg; r.appendChild(p);
+  var a=document.createElement("button"); a.className="btn"; a.textContent="Try again"; a.onclick=startQuiz; r.appendChild(a);
+  var b=document.createElement("button"); b.className="back"; b.textContent="Back to the lesson"; b.onclick=function(){show("lesson")}; r.appendChild(b);
+}
+
+/* wiring */
+$("logo").onclick=function(){show("home")};
+$("startQuiz").onclick=startQuiz;
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){show(b.getAttribute("data-go"))}});
+renderTabs(); renderChapters();
+</script>
+</body>
+</html>
