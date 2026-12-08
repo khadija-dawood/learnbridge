@@ -31,6 +31,7 @@ addUnit("c10-1", {
       </table>
       <p>Rules for a clear flowchart: begin with one Start, finish with one End, flow from top to bottom and left to right, and keep each shape to one idea.</p>`}
   ],
+  pick: 10,
   quiz: [
     {q: "What are the three questions of problem analysis?", o: ["Who, when, where", "Input, output, process", "Start, stop, repeat", "Hardware, software, data"], a: 1,
      e: "Analysis asks what goes in (input), what must come out (output) and what steps connect them (process)."},
@@ -51,6 +52,26 @@ addUnit("c10-1", {
     {q: "Which is NOT a feature of a good algorithm?", o: ["It is finite", "Its steps are clear", "It never ends", "It has a defined output"], a: 2,
      e: "An algorithm must end after a finite number of steps. One that never ends is not a valid algorithm."},
     {q: "What do arrows show in a flowchart?", o: ["The type of data", "The direction of flow", "The size of the program", "The programmer’s name"], a: 1,
-     e: "Arrows connect the shapes and show the order in which steps happen."}
+     e: "Arrows connect the shapes and show the order in which steps happen."},
+    {q: "Which question belongs to problem analysis?", o: ["What output do we need?", "Which font looks best?", "Who bought the computer?", "How loud is the keyboard?"], a: 0,
+     e: "Analysis is about inputs, outputs and the process between them."},
+    {q: "What is the output of: read a and b, if a is greater than b print a, else print b?", o: ["The smaller number", "The larger number", "The sum", "Nothing"], a: 1,
+     e: "It prints a when a is bigger, otherwise b, so it always prints the larger of the two."},
+    {q: "Why draw a flowchart before writing code?", o: ["To make the program run faster", "To see and check the logic first", "Because computers need pictures", "To save memory"], a: 1,
+     e: "A flowchart lets you spot mistakes in the logic before spending time on code."},
+    {q: "How many exits does a decision diamond usually have?", o: ["One", "Two", "Three", "None"], a: 1,
+     e: "A decision asks yes or no, so there is one path for each answer."},
+    {q: "An algorithm that is unambiguous has steps that:", o: ["Are very long", "Each have only one clear meaning", "Use difficult words", "Can be skipped"], a: 1,
+     e: "Unambiguous means no step can be understood in two different ways."},
+    {q: "Which of these is an everyday example of an algorithm?", o: ["A photograph", "The steps of a recipe", "A television", "A pen"], a: 1,
+     e: "A recipe is a clear list of steps with a start, an end and a result."},
+    {q: "In problem analysis, the “process” is:", o: ["The data you type in", "The result on screen", "The steps that turn input into output", "The name of the program"], a: 2,
+     e: "Input goes in, the process works on it, and output comes out."},
+    {q: "Which is a good reason to select one candidate solution over another?", o: ["It has more steps", "It gives correct results in fewer steps", "It is harder to read", "It uses more memory"], a: 1,
+     e: "Among correct solutions, prefer the faster, simpler one that uses less memory."},
+    {q: "What is the small circle in a flowchart used for?", o: ["Start of the program", "Decisions", "Joining parts of a flowchart", "Output"], a: 2,
+     e: "A connector links one part of a flowchart to another, for example across pages."},
+    {q: "What should you do first when solving a problem with a computer?", o: ["Write the code", "Understand the problem", "Test the program", "Print the results"], a: 1,
+     e: "You cannot plan a good solution until you understand what the problem asks."}
   ]
 });

@@ -35,6 +35,7 @@ addUnit("m9-2", {
     {h: "The real number line", html: `
       <p>Every real number matches exactly one point on the number line, and every point on the line is a real number. Between any two real numbers there is always another one, so there are infinitely many.</p>`}
   ],
+  pick: 8,
   quiz: [
     {q: "Which of these numbers is irrational?", o: ["√16", "0.5", "√3", "3/4"], a: 2,
      e: "√16 = 4, and 0.5 and 3/4 are fractions. √3 = 1.7320508… never ends and never repeats, so it is irrational."},
@@ -51,6 +52,22 @@ addUnit("m9-2", {
     {q: "Which of these is rational?", o: ["√5", "π", "√7", "√25"], a: 3,
      e: "√25 = 5 = 5/1, so it is rational. √5, √7 and π are all irrational."},
     {q: "How many real numbers lie between 1 and 2?", o: ["None", "Exactly one", "Exactly nine", "Infinitely many"], a: 3,
-     e: "Between any two real numbers there is always another, for example 1.5, then 1.25, then 1.125, without end."}
+     e: "Between any two real numbers there is always another, for example 1.5, then 1.25, then 1.125, without end."},
+    {q: "Which of these is rational?", o: ["√11", "0.125", "π", "√2"], a: 1,
+     e: "0.125 = 125/1000 = 1/8, a fraction of integers, so it is rational."},
+    {q: "What is the smallest set listed that contains −7?", o: ["Natural numbers", "Whole numbers", "Integers", "Irrational numbers"], a: 2,
+     e: "Negative numbers start at the integers. Natural and whole numbers do not include them."},
+    {q: "Write 0.4 as a fraction in simplest form.", o: ["4/10", "2/5", "4/1", "1/4"], a: 1,
+     e: "0.4 = 4/10, and dividing the top and bottom by 2 gives 2/5."},
+    {q: "What kind of number is π?", o: ["Rational", "Integer", "Irrational", "Natural"], a: 2,
+     e: "π has a decimal that never ends and never repeats, so it is irrational."},
+    {q: "Which of these is a natural number?", o: ["0", "−3", "8", "1/2"], a: 2,
+     e: "Natural numbers are the counting numbers 1, 2, 3, … so 8 is natural."},
+    {q: "Which statement is true?", o: ["Every rational number is an integer", "Every integer is a rational number", "Every irrational number is a whole number", "Every whole number is irrational"], a: 1,
+     e: "Any integer n can be written as n/1, so every integer is rational. The reverse is not true: 1/2 is rational but not an integer."},
+    {q: "0.272727… (the 27 repeats forever) is:", o: ["Irrational", "Rational, with a recurring decimal", "A whole number", "Not a real number"], a: 1,
+     e: "A repeating pattern means it can be written as a fraction, so it is rational."},
+    {q: "Which decimal is rational?", o: ["0.6", "1.41421356… (never repeats)", "3.14159265… (never repeats)", "0.1010010001… (one more zero each time)"], a: 0,
+     e: "0.6 = 3/5. The others never end and never repeat, so they are irrational."}
   ]
 });
