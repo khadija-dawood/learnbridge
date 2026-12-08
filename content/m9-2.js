@@ -35,7 +35,7 @@ addUnit("m9-2", {
     {h: "The real number line", html: `
       <p>Every real number matches exactly one point on the number line, and every point on the line is a real number. Between any two real numbers there is always another one, so there are infinitely many.</p>`}
   ],
-  pick: 8,
+  count: 8,
   quiz: [
     {q: "Which of these numbers is irrational?", o: ["√16", "0.5", "√3", "3/4"], a: 2,
      e: "√16 = 4, and 0.5 and 3/4 are fractions. √3 = 1.7320508… never ends and never repeats, so it is irrational."},
@@ -53,7 +53,7 @@ addUnit("m9-2", {
      e: "√25 = 5 = 5/1, so it is rational. √5, √7 and π are all irrational."},
     {q: "How many real numbers lie between 1 and 2?", o: ["None", "Exactly one", "Exactly nine", "Infinitely many"], a: 3,
      e: "Between any two real numbers there is always another, for example 1.5, then 1.25, then 1.125, without end."},
-    {q: "Which of these is rational?", o: ["√11", "0.125", "π", "√2"], a: 1,
+    {q: "Which of these decimals or roots is a rational number?", o: ["√11", "0.125", "π", "√2"], a: 1,
      e: "0.125 = 125/1000 = 1/8, a fraction of integers, so it is rational."},
     {q: "What is the smallest set listed that contains −7?", o: ["Natural numbers", "Whole numbers", "Integers", "Irrational numbers"], a: 2,
      e: "Negative numbers start at the integers. Natural and whole numbers do not include them."},

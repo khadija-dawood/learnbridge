@@ -31,7 +31,7 @@ addUnit("c10-1", {
       </table>
       <p>Rules for a clear flowchart: begin with one Start, finish with one End, flow from top to bottom and left to right, and keep each shape to one idea.</p>`}
   ],
-  pick: 10,
+  count: 10,
   quiz: [
     {q: "What are the three questions of problem analysis?", o: ["Who, when, where", "Input, output, process", "Start, stop, repeat", "Hardware, software, data"], a: 1,
      e: "Analysis asks what goes in (input), what must come out (output) and what steps connect them (process)."},
