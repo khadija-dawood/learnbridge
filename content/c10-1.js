@@ -29,7 +29,37 @@ addUnit("c10-1", {
         <tr><td>Arrow</td><td>Direction of flow</td></tr>
         <tr><td>Small circle</td><td>Connector, joining parts of a flowchart</td></tr>
       </table>
-      <p>Rules for a clear flowchart: begin with one Start, finish with one End, flow from top to bottom and left to right, and keep each shape to one idea.</p>`}
+      <p>Rules for a clear flowchart: begin with one Start, finish with one End, flow from top to bottom and left to right, and keep each shape to one idea.</p>`},
+    {h: "1.1 — Worked examples and practice", html: `
+      <p><b>Problem:</b> Calculate the average of three marks. Input: three marks. Process: add them and divide by three. Output: average. Assume each mark is between 0 and 100.</p>
+      <p><b>Planning:</b> Identify inputs, outputs, constraints and steps before coding. Candidate solutions are alternative approaches. For example, finding the largest of three numbers by sorting them or by comparing them directly. Direct comparison needs no full sorting.</p>
+      <p><b>Practice:</b> Identify input, process and output for converting hours into minutes.</p>
+      <details><summary>Check answer</summary>Input: hours; process: multiply by 60; output: minutes.</details>`},
+    {h: "1.2 — Algorithms: worked examples", html: `
+      <p>Algorithms guide implementation, testing and communication. Correctness comes first; time and memory requirements may involve trade-offs.</p>
+      <div class="box"><b>Even or odd</b><pre>Start
+Read n
+If n mod 2 = 0, print Even
+Otherwise print Odd
+Stop</pre><p>For n = 7, the remainder is 1, so the output is Odd.</p></div>
+      <div class="box"><b>Average of three numbers</b><pre>Start
+Read a, b, c
+avg = (a + b + c) / 3
+Print avg
+Stop</pre></div>
+      <p><b>Practice:</b> Write an algorithm to calculate the perimeter of a rectangle.</p><details><summary>Model answer</summary>Start; read length and width; calculate 2 × (length + width); print perimeter; stop.</details>`},
+    {h: "1.3 — Worked flowcharts", html: `
+      <p>Use a terminator for start and stop, parallelograms for input/output, rectangles for calculations and diamonds for decisions. Label decision branches and connect steps with arrows.</p>
+      <svg viewBox="0 0 320 320" width="100%" style="max-width:340px" role="img" aria-label="Flowchart for adding two numbers">
+      <g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="160" cy="25" rx="55" ry="18"/><path d="M160 43V65l-5-7m5 7 5-7"/><polygon points="90,70 245,70 230,110 75,110"/><path d="M160 110V135l-5-7m5 7 5-7"/><rect x="85" y="140" width="150" height="40"/><path d="M160 180V205l-5-7m5 7 5-7"/><polygon points="90,210 245,210 230,250 75,250"/><path d="M160 250V275l-5-7m5 7 5-7"/><ellipse cx="160" cy="298" rx="55" ry="18"/></g>
+      <g fill="currentColor" text-anchor="middle" font-size="14"><text x="160" y="30">Start</text><text x="160" y="95">Read a, b</text><text x="160" y="165">sum = a + b</text><text x="160" y="235">Print sum</text><text x="160" y="303">Stop</text></g></svg>
+      <p><b>Decision example:</b> Read n → decision: n mod 2 = 0? → Yes: print Even; No: print Odd → both branches join at Stop.</p>
+      <p><b>Practice:</b> Draw a flowchart to find the larger of two numbers.</p><details><summary>Model answer</summary>Start → read a and b → diamond: a &gt; b? → Yes: print a; No: print b → Stop. Equal inputs correctly produce their common value.</details>`},
+    {h: "Chapter revision and written practice", html: `
+      <p><b>Short questions</b></p><ol><li>Define problem analysis.</li><li>What are candidate solutions?</li><li>Distinguish time efficiency and space efficiency.</li><li>Why are flowcharts useful?</li></ol>
+      <details><summary>Model answers</summary><ol><li>Identifying inputs, required outputs, constraints and processing steps.</li><li>Alternative ways to solve the same problem.</li><li>Time concerns work or execution time; space concerns memory.</li><li>They make the sequence and decisions visible and help detect logical mistakes.</li></ol></details>
+      <p><b>Long questions</b></p><ol><li>Explain the steps of problem solving with an example.</li><li>Describe the characteristics of a good algorithm and write one to find the largest of three numbers.</li><li>Explain six flowchart symbols and draw a flowchart to calculate a rectangle's area.</li></ol>
+      <details><summary>Answer guide</summary><p>1. Define the problem, analyze inputs and outputs, plan alternatives, compare and select, then test the solution. Use the average example above.</p><p>2. Clear, finite, executable steps with defined inputs and outputs. Read a, b, c; set max = a; if b &gt; max set max = b; if c &gt; max set max = c; print max; stop.</p><p>3. Use the symbol table above. Start → input length and width → calculate area = length × width → output area → stop.</p></details>`}
   ],
   count: 10,
   quiz: [
