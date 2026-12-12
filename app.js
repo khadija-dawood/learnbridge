@@ -1,4 +1,5 @@
 var UNITS = {}, cur = "m9", unit = null, qs = [], i = 0, score = 0, done = false;
+var activeQuiz = null, activeTopic = null;
 var COURSES = [
   {id: "m9", name: "Grade 9 Maths", units: ["Matrices", "Real and Complex Numbers", "Logarithm",
     "Algebraic Expressions and Algebraic Formulas", "Factorization", "Algebraic Manipulation",
@@ -64,28 +65,74 @@ function openUnit(id) {
   unit = UNITS[id];
   var box = $("lesson");
   box.innerHTML = "";
-  var back = el("button", "back", "Back to units");
+  var back = el("button", "back", "← Back to subjects");
   back.onclick = function () { show("home"); };
   box.appendChild(back);
   box.appendChild(el("h1", "", unit.title));
   box.appendChild(el("p", "tag", unit.course));
-  unit.sections.forEach(function (s) {
-    box.appendChild(el("h2", "", s.h));
-    var d = el("div");
-    d.innerHTML = s.html; // our own lesson text, never user input
-    box.appendChild(d);
+  if (unit.topics) {
+    box.appendChild(el("p", "", "Choose a topic. Learn it, practise it, then take a short quiz before moving on."));
+    unit.topics.forEach(function (t, n) {
+      var card = el("button", "chapter topic-card");
+      card.type = "button";
+      var left = el("span");
+      left.appendChild(el("small", "", "Topic " + (n + 1)));
+      left.appendChild(el("strong", "", t.title));
+      card.appendChild(left);
+      card.appendChild(el("span", "pill", t.quiz.length + " quiz questions"));
+      card.onclick = function () { openTopic(t, n); };
+      box.appendChild(card);
+    });
+  } else {
+    unit.sections.forEach(function (s) {
+      box.appendChild(el("h2", "", s.h));
+      var d = el("div"); d.innerHTML = s.html; box.appendChild(d);
+    });
+    var go = el("button", "btn", "Start the quiz (" + Math.min(unit.count || 10, unit.quiz.length) + " questions)");
+    go.onclick = function () { activeQuiz = unit; activeTopic = null; startQuiz(); };
+    box.appendChild(el("h2", "", "Ready to test yourself?"));
+    box.appendChild(go);
+  }
+  show("lesson");
+}
+
+function openTopic(topic, number) {
+  activeTopic = topic;
+  var box = $("lesson");
+  box.innerHTML = "";
+  var back = el("button", "back", "← Back to topic list");
+  back.onclick = function () { openUnit(cur + "-" + (COURSES.filter(function(c){return c.id===cur;})[0].units.indexOf(unit.title) + 1)); };
+  box.appendChild(back);
+  box.appendChild(el("p", "tag", unit.title + " · Topic " + (number + 1)));
+  box.appendChild(el("h1", "", topic.title));
+  var learn = el("section", "learning-section");
+  learn.appendChild(el("h2", "", "Learn"));
+  var content = el("div"); content.innerHTML = topic.learn; learn.appendChild(content);
+  box.appendChild(learn);
+  var practice = el("section", "learning-section");
+  practice.appendChild(el("h2", "", "Practice"));
+  topic.practice.forEach(function (p, n) {
+    var item = el("div", "box practice-item");
+    item.appendChild(el("p", "", (n + 1) + ". " + p.q));
+    var hint = el("details"); hint.appendChild(el("summary", "", "Show a hint")); hint.appendChild(el("p", "", p.hint)); item.appendChild(hint);
+    var answer = el("details"); answer.appendChild(el("summary", "", "Show worked answer"));
+    var ans = el("div"); ans.innerHTML = p.answer; answer.appendChild(ans); item.appendChild(answer);
+    practice.appendChild(item);
   });
-  var go = el("button", "btn", "Start the quiz (" + Math.min(unit.count || 10, unit.quiz.length) + " questions)");
-  go.onclick = startQuiz;
-  box.appendChild(el("h2", "", "Ready to test yourself?"));
-  box.appendChild(go);
+  box.appendChild(practice);
+  var test = el("section", "learning-section");
+  test.appendChild(el("h2", "", "Check your understanding"));
+  test.appendChild(el("p", "", "Take this short quiz for this topic. Your answers receive immediate explanations."));
+  var go = el("button", "btn", "Start topic quiz (" + topic.quiz.length + " questions)");
+  go.onclick = function () { activeQuiz = {title: topic.title, quiz: topic.quiz, count: topic.quiz.length}; startQuiz(); };
+  test.appendChild(go); box.appendChild(test);
   show("lesson");
 }
 
 function startQuiz() {
   i = 0; score = 0;
-  qs = pickQuestions(unit);
-  $("qtitle").textContent = unit.title + " quiz";
+  qs = pickQuestions(activeQuiz || unit);
+  $("qtitle").textContent = (activeTopic ? activeTopic.title : unit.title) + " quiz";
   $("result").classList.add("hidden");
   $("qbox").classList.remove("hidden");
   show("quiz");
